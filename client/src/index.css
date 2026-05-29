@@ -42,50 +42,66 @@
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.875rem;
 
-  /* Dark elegant theme */
-  --background: oklch(0.08 0.005 260);
-  --foreground: oklch(0.95 0.005 260);
-  --card: oklch(0.11 0.008 260);
-  --card-foreground: oklch(0.95 0.005 260);
-  --popover: oklch(0.11 0.008 260);
-  --popover-foreground: oklch(0.95 0.005 260);
-  --primary: oklch(0.72 0.15 200);
-  --primary-foreground: oklch(0.08 0.005 260);
-  --secondary: oklch(0.16 0.01 260);
-  --secondary-foreground: oklch(0.85 0.005 260);
-  --muted: oklch(0.14 0.008 260);
-  --muted-foreground: oklch(0.55 0.01 260);
-  --accent: oklch(0.72 0.15 200);
-  --accent-foreground: oklch(0.08 0.005 260);
-  --destructive: oklch(0.6 0.22 25);
-  --border: oklch(0.2 0.01 260);
-  --input: oklch(0.16 0.01 260);
-  --ring: oklch(0.72 0.15 200);
+  /* ─── WebMind Luxury Premium — Obsidian + Gold + Steel-Blue ─── */
+  /* Inspired by the WebMind logo: champagne gold + polished steel-blue
+     interlocked ribbon on a luminous dark canvas. */
 
-  /* Gold accent */
-  --gold: oklch(0.78 0.12 80);
-  --gold-muted: oklch(0.65 0.08 80);
+  --background: oklch(0.10 0.012 250);     /* deep obsidian-blue */
+  --foreground: oklch(0.96 0.008 80);      /* warm ivory */
+  --card: oklch(0.13 0.014 250);           /* card surface */
+  --card-foreground: oklch(0.96 0.008 80);
+  --popover: oklch(0.13 0.014 250);
+  --popover-foreground: oklch(0.96 0.008 80);
 
-  /* Glow colors */
-  --glow-primary: oklch(0.72 0.15 200 / 0.3);
-  --glow-gold: oklch(0.78 0.12 80 / 0.25);
+  /* Primary = champagne gold (the warm half of the logo) */
+  --primary: oklch(0.78 0.12 78);
+  --primary-foreground: oklch(0.10 0.012 250);
 
-  --chart-1: oklch(0.72 0.15 200);
-  --chart-2: oklch(0.78 0.12 80);
-  --chart-3: oklch(0.65 0.18 300);
-  --chart-4: oklch(0.7 0.16 150);
-  --chart-5: oklch(0.68 0.2 30);
+  /* Secondary = polished steel-blue (the cool half of the logo) */
+  --secondary: oklch(0.42 0.06 245);
+  --secondary-foreground: oklch(0.96 0.008 80);
 
-  --sidebar: oklch(0.1 0.008 260);
-  --sidebar-foreground: oklch(0.85 0.005 260);
-  --sidebar-primary: oklch(0.72 0.15 200);
-  --sidebar-primary-foreground: oklch(0.08 0.005 260);
-  --sidebar-accent: oklch(0.16 0.01 260);
-  --sidebar-accent-foreground: oklch(0.85 0.005 260);
-  --sidebar-border: oklch(0.2 0.01 260);
-  --sidebar-ring: oklch(0.72 0.15 200);
+  --muted: oklch(0.16 0.012 250);
+  --muted-foreground: oklch(0.62 0.012 80);
+
+  --accent: oklch(0.78 0.12 78);
+  --accent-foreground: oklch(0.10 0.012 250);
+
+  --destructive: oklch(0.62 0.22 25);
+  --border: oklch(0.22 0.014 250);
+  --input: oklch(0.16 0.012 250);
+  --ring: oklch(0.78 0.12 78);
+
+  /* Brand tokens — for direct use in components */
+  --gold: oklch(0.78 0.12 78);             /* champagne gold */
+  --gold-bright: oklch(0.86 0.14 82);      /* highlight gold */
+  --gold-deep: oklch(0.58 0.10 70);        /* bronze shadow */
+  --steel: oklch(0.55 0.07 245);           /* polished steel */
+  --steel-bright: oklch(0.72 0.06 235);    /* steel highlight */
+  --steel-deep: oklch(0.32 0.05 250);      /* graphite */
+  --ivory: oklch(0.96 0.008 80);           /* warm ivory */
+  --obsidian: oklch(0.10 0.012 250);       /* deep canvas */
+
+  /* Glows */
+  --glow-gold: oklch(0.78 0.12 78 / 0.35);
+  --glow-steel: oklch(0.55 0.07 245 / 0.25);
+
+  --chart-1: oklch(0.78 0.12 78);          /* gold */
+  --chart-2: oklch(0.55 0.07 245);         /* steel */
+  --chart-3: oklch(0.86 0.14 82);          /* bright gold */
+  --chart-4: oklch(0.72 0.06 235);         /* steel highlight */
+  --chart-5: oklch(0.58 0.10 70);          /* bronze */
+
+  --sidebar: oklch(0.11 0.012 250);
+  --sidebar-foreground: oklch(0.88 0.008 80);
+  --sidebar-primary: oklch(0.78 0.12 78);
+  --sidebar-primary-foreground: oklch(0.10 0.012 250);
+  --sidebar-accent: oklch(0.16 0.012 250);
+  --sidebar-accent-foreground: oklch(0.88 0.008 80);
+  --sidebar-border: oklch(0.22 0.014 250);
+  --sidebar-ring: oklch(0.78 0.12 78);
 }
 
 @layer base {
@@ -96,125 +112,313 @@
     @apply scroll-smooth;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    /* Subtle radial vignette + grain ambience for the luxury feel */
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.18 0.04 78 / 0.12), transparent 70%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, oklch(0.18 0.04 245 / 0.10), transparent 70%);
+    background-attachment: fixed;
   }
-  h1, h2, h3 {
-    font-family: 'Playfair Display', serif;
-    letter-spacing: -0.02em;
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+    font-weight: 600;
   }
 }
 
 @layer utilities {
+  /* ─── Typography ─── */
   .font-display {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .font-serif-italic {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
   }
   .font-mono-code {
     font-family: 'JetBrains Mono', 'Fira Code', monospace;
   }
-  .text-gold {
-    color: var(--gold);
+  .tracking-luxury {
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    font-weight: 500;
   }
-  .bg-gold {
-    background-color: var(--gold);
-  }
-  .border-gold {
-    border-color: var(--gold);
-  }
-  .glow-primary {
-    box-shadow: 0 0 40px var(--glow-primary);
-  }
-  .glow-gold {
-    box-shadow: 0 0 30px var(--glow-gold);
-  }
-  .glass {
-    background: oklch(0.12 0.008 260 / 0.7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid oklch(0.3 0.01 260 / 0.5);
-  }
-  .gradient-text {
-    background: linear-gradient(135deg, oklch(0.95 0.005 260), oklch(0.72 0.15 200));
+
+  /* ─── Brand colors ─── */
+  .text-gold { color: var(--gold); }
+  .text-gold-bright { color: var(--gold-bright); }
+  .text-steel { color: var(--steel); }
+  .text-steel-bright { color: var(--steel-bright); }
+  .bg-gold { background-color: var(--gold); }
+  .bg-steel { background-color: var(--steel); }
+  .border-gold { border-color: var(--gold); }
+  .border-steel { border-color: var(--steel); }
+  .border-gold\/30 { border-color: oklch(0.78 0.12 78 / 0.3); }
+  .border-steel\/30 { border-color: oklch(0.55 0.07 245 / 0.3); }
+
+  /* ─── Metallic gradient text — the WebMind signature ─── */
+  .gradient-text-metallic {
+    background: linear-gradient(
+      100deg,
+      oklch(0.58 0.10 70) 0%,
+      oklch(0.86 0.14 82) 25%,
+      oklch(0.96 0.008 80) 50%,
+      oklch(0.72 0.06 235) 75%,
+      oklch(0.32 0.05 250) 100%
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    background-size: 200% 100%;
+    animation: metallic-shimmer 8s ease-in-out infinite;
+  }
+  @keyframes metallic-shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
   }
   .gradient-text-gold {
-    background: linear-gradient(135deg, oklch(0.95 0.005 260), oklch(0.78 0.12 80));
+    background: linear-gradient(135deg, oklch(0.96 0.008 80), oklch(0.78 0.12 78), oklch(0.58 0.10 70));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  .noise-bg {
+  .gradient-text-steel {
+    background: linear-gradient(135deg, oklch(0.96 0.008 80), oklch(0.55 0.07 245), oklch(0.32 0.05 250));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ─── Surfaces ─── */
+  .glass {
+    background: linear-gradient(
+      135deg,
+      oklch(0.16 0.014 78 / 0.5) 0%,
+      oklch(0.13 0.014 250 / 0.6) 100%
+    );
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid oklch(0.30 0.02 80 / 0.25);
+    box-shadow:
+      inset 0 1px 0 oklch(0.78 0.12 78 / 0.08),
+      0 8px 32px oklch(0 0 0 / 0.4);
+  }
+  .glass-strong {
+    background: linear-gradient(
+      135deg,
+      oklch(0.18 0.018 78 / 0.7) 0%,
+      oklch(0.14 0.014 250 / 0.7) 100%
+    );
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border: 1px solid oklch(0.35 0.025 80 / 0.3);
+    box-shadow:
+      inset 0 1px 0 oklch(0.78 0.12 78 / 0.12),
+      0 12px 48px oklch(0 0 0 / 0.5);
+  }
+  .surface-luxe {
+    background:
+      linear-gradient(135deg, oklch(0.13 0.014 250) 0%, oklch(0.11 0.012 250) 100%);
+    border: 1px solid oklch(0.22 0.014 250);
+    box-shadow:
+      inset 0 1px 0 oklch(0.78 0.12 78 / 0.06),
+      0 1px 0 oklch(0 0 0 / 0.5);
+  }
+  .surface-luxe-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .surface-luxe-hover:hover {
+    border-color: oklch(0.78 0.12 78 / 0.4);
+    box-shadow:
+      inset 0 1px 0 oklch(0.78 0.12 78 / 0.12),
+      0 12px 40px oklch(0 0 0 / 0.5),
+      0 0 0 1px oklch(0.78 0.12 78 / 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* ─── Glows ─── */
+  .glow-gold {
+    box-shadow: 0 0 60px var(--glow-gold), 0 0 24px var(--glow-gold);
+  }
+  .glow-steel {
+    box-shadow: 0 0 60px var(--glow-steel), 0 0 24px var(--glow-steel);
+  }
+
+  /* ─── Hairline divider with metallic shimmer ─── */
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(0.78 0.12 78 / 0.4) 30%,
+      oklch(0.55 0.07 245 / 0.4) 70%,
+      transparent 100%
+    );
+  }
+  .hairline-vertical {
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      oklch(0.78 0.12 78 / 0.3) 50%,
+      transparent 100%
+    );
+  }
+
+  /* ─── Buttons / Interactive ─── */
+  .btn-luxury {
+    background: linear-gradient(
+      135deg,
+      oklch(0.78 0.12 78) 0%,
+      oklch(0.68 0.11 75) 100%
+    );
+    color: oklch(0.10 0.012 250);
+    border: 1px solid oklch(0.86 0.14 82 / 0.6);
+    box-shadow:
+      inset 0 1px 0 oklch(0.96 0.008 80 / 0.4),
+      0 4px 20px oklch(0.78 0.12 78 / 0.25);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-luxury:hover {
+    background: linear-gradient(135deg, oklch(0.86 0.14 82), oklch(0.78 0.12 78));
+    box-shadow:
+      inset 0 1px 0 oklch(0.96 0.008 80 / 0.5),
+      0 6px 30px oklch(0.78 0.12 78 / 0.4);
+    transform: translateY(-1px);
+  }
+  .btn-luxury:active {
+    transform: scale(0.98);
+  }
+  .btn-luxury-outline {
+    background: linear-gradient(135deg, oklch(0.13 0.014 250 / 0.5), oklch(0.11 0.012 250 / 0.5));
+    color: oklch(0.86 0.14 82);
+    border: 1px solid oklch(0.78 0.12 78 / 0.4);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-luxury-outline:hover {
+    border-color: oklch(0.78 0.12 78 / 0.7);
+    background: linear-gradient(135deg, oklch(0.78 0.12 78 / 0.08), oklch(0.55 0.07 245 / 0.06));
+  }
+
+  /* ─── Decorative noise grain ─── */
+  .grain {
     position: relative;
   }
-  .noise-bg::before {
+  .grain::after {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
     pointer-events: none;
-    z-index: 0;
+    mix-blend-mode: overlay;
+    opacity: 0.6;
+    z-index: 1;
   }
+
+  /* ─── Scrollbar ─── */
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: oklch(0.25 0.01 260) transparent;
+    scrollbar-color: oklch(0.78 0.12 78 / 0.3) transparent;
   }
-  .scrollbar-thin::-webkit-scrollbar {
-    width: 4px;
-  }
-  .scrollbar-thin::-webkit-scrollbar-track {
-    background: transparent;
-  }
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: oklch(0.25 0.01 260);
+    background: oklch(0.78 0.12 78 / 0.3);
     border-radius: 2px;
   }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.78 0.12 78 / 0.5);
+  }
+
+  /* ─── Code block ─── */
   .code-block {
-    background: oklch(0.07 0.005 260);
-    border: 1px solid oklch(0.2 0.01 260);
-    border-radius: 0.5rem;
+    background:
+      linear-gradient(135deg, oklch(0.08 0.012 250) 0%, oklch(0.10 0.012 250) 100%);
+    border: 1px solid oklch(0.22 0.014 250);
+    border-radius: 0.625rem;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.8125rem;
     line-height: 1.7;
   }
-  .section-divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, oklch(0.3 0.01 260), transparent);
-  }
+
+  /* ─── Section dividers / cards ─── */
   .card-hover {
-    transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .card-hover:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 40px oklch(0 0 0 / 0.4);
+    box-shadow:
+      0 12px 48px oklch(0 0 0 / 0.5),
+      0 0 0 1px oklch(0.78 0.12 78 / 0.15);
+    border-color: oklch(0.78 0.12 78 / 0.3);
   }
+
+  /* ─── Animations ─── */
   .animate-shimmer {
     background: linear-gradient(
       90deg,
-      oklch(0.14 0.008 260) 0%,
-      oklch(0.2 0.01 260) 50%,
-      oklch(0.14 0.008 260) 100%
+      oklch(0.14 0.012 250) 0%,
+      oklch(0.20 0.014 78 / 0.4) 50%,
+      oklch(0.14 0.012 250) 100%
     );
     background-size: 200% 100%;
-    animation: shimmer 1.8s ease-in-out infinite;
+    animation: shimmer 2s ease-in-out infinite;
   }
   @keyframes shimmer {
     0% { background-position: -200% 0; }
     100% { background-position: 200% 0; }
   }
+
   @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-8px); }
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(0.5deg); }
   }
-  .animate-float {
-    animation: float 4s ease-in-out infinite;
+  .animate-float { animation: float 6s ease-in-out infinite; }
+
+  @keyframes pulse-glow-gold {
+    0%, 100% { box-shadow: 0 0 24px oklch(0.78 0.12 78 / 0.3); }
+    50% { box-shadow: 0 0 60px oklch(0.78 0.12 78 / 0.55), 0 0 100px oklch(0.78 0.12 78 / 0.3); }
   }
-  @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px var(--glow-primary); }
-    50% { box-shadow: 0 0 50px var(--glow-primary), 0 0 80px var(--glow-primary); }
+  .animate-pulse-glow-gold {
+    animation: pulse-glow-gold 3s ease-in-out infinite;
   }
-  .animate-pulse-glow {
-    animation: pulse-glow 2.5s ease-in-out infinite;
+
+  @keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .animate-rotate-slow {
+    animation: rotate-slow 24s linear infinite;
+  }
+
+  /* ─── Logo aura — the gold dust shimmer beneath the mark ─── */
+  .logo-aura {
+    position: relative;
+  }
+  .logo-aura::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -12px;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 4px;
+    background: radial-gradient(
+      ellipse,
+      oklch(0.78 0.12 78 / 0.6) 0%,
+      oklch(0.78 0.12 78 / 0.2) 40%,
+      transparent 70%
+    );
+    filter: blur(3px);
+    pointer-events: none;
   }
 }

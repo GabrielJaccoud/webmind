@@ -8,11 +8,13 @@ import Home from "./pages/Home";
 import AnalysisPage from "./pages/AnalysisPage";
 import HistoryPage from "./pages/HistoryPage";
 import SharePage from "./pages/SharePage";
+import AgentsPage from "./pages/AgentsPage";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/agents" component={AgentsPage} />
       <Route path="/analysis/:id" component={AnalysisPage} />
       <Route path="/history" component={HistoryPage} />
       <Route path="/share/:token" component={SharePage} />
@@ -31,9 +33,9 @@ function App() {
             theme="dark"
             toastOptions={{
               style: {
-                background: "oklch(0.11 0.008 260)",
-                border: "1px solid oklch(0.2 0.01 260)",
-                color: "oklch(0.95 0.005 260)",
+                background: "oklch(0.13 0.014 250)",
+                border: "1px solid oklch(0.78 0.12 78 / 0.3)",
+                color: "oklch(0.96 0.008 80)",
               },
             }}
           />

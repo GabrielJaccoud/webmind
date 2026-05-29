@@ -46,6 +46,13 @@ export const analyses = mysqlTable("analyses", {
   // Raw analysis summary
   summary: text("summary"),
 
+  // Bible Composer outputs
+  narrative: text("narrative"),         // editorial narrative text
+  pitch: text("pitch"),                  // JSON: string[] (3 pitch lines)
+
+  // Agent execution timeline (JSON: AgentReport[])
+  agentReports: text("agentReports"),
+
   errorMessage: text("errorMessage"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),

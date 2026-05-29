@@ -15,6 +15,13 @@
       "when": 1779229630246,
       "tag": "0001_medical_thanos",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1779232842228,
+      "tag": "0002_heavy_thing",
+      "breakpoints": true
     }
   ]
 }

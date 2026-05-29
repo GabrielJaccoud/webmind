@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { WebMindLogo } from "@/components/WebMindLogo";
 
 function StatusBadge({ status }: { status: string }) {
   const config: Record<string, { icon: any; label: string; className: string }> = {
@@ -53,22 +54,24 @@ export default function HistoryPage() {
       />
 
       {/* Nav */}
-      <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 glass border-b border-border/50">
+      <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 glass border-b border-border/40">
         <button
           onClick={() => navigate("/")}
-          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+          className="flex items-center gap-2 text-muted-foreground hover:text-foreground tracking-luxury"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span className="text-sm">Back</span>
+          Back
         </button>
-        <div className="flex items-center gap-2">
-          <Eye className="w-4 h-4 text-primary" />
-          <span className="font-display font-semibold text-sm">WebMind</span>
-        </div>
-        <Button size="sm" onClick={() => navigate("/")} className="text-xs gap-1.5">
+        <button onClick={() => navigate("/")} className="hover:opacity-90">
+          <WebMindLogo variant="horizontal" size={28} />
+        </button>
+        <button
+          onClick={() => navigate("/")}
+          className="btn-luxury inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium"
+        >
           <Sparkles className="w-3.5 h-3.5" />
           New Analysis
-        </Button>
+        </button>
       </nav>
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-10">

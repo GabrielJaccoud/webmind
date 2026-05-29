@@ -37,3 +37,22 @@
 ## Tests
 - [x] Vitest: analysis router unit test
 - [x] Vitest: share token generation test
+
+## v2 — Luxury Premium Redesign + Agents + GitHub
+- [ ] Upload official WebMind logo (gold + steel-blue) to webdev static assets
+- [ ] Apply luxury-premium color palette (gold #C9A35B, steel-blue #2C3E50, ivory background)
+- [ ] Replace landing hero, navbar, and favicon with the official logo
+- [ ] Refine typography pairing (Cormorant Garamond / Playfair Display + Inter)
+- [ ] Add subtle metallic gradient accents and glass surfaces
+- [ ] Implement multi-agent architecture in `server/agents/`
+  - [ ] Visual Auditor agent (palette, mood, emotional tone)
+  - [ ] Tech Detective agent (frameworks, libraries, infra)
+  - [ ] Motion Analyst agent (effects, easing, timeline)
+  - [ ] Pattern Recognizer agent (UX patterns, layout, navigation)
+  - [ ] Bible Composer agent (merges all into Design Bible JSON)
+  - [ ] Mode Generator agent (AI Mode + Dev Human Mode outputs)
+- [ ] Add agent live-status UI on analysis loading screen (each agent reports progress)
+- [ ] Update tests for multi-agent flow
+- [ ] Create GitHub repo `webmind` and push complete codebase
+- [ ] Add comprehensive README.md with architecture diagram
+- [ ] Add LICENSE (MIT) and CONTRIBUTING.md

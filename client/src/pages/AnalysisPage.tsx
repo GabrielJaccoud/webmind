@@ -11,6 +11,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { WebMindLogo } from "@/components/WebMindLogo";
+import { AgentSwarmFeed, type AgentReport } from "@/components/AgentSwarmFeed";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -54,78 +56,30 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-// ─── Loading Screen ───────────────────────────────────────────────────────────
+// ─── Loading Screen — live agent swarm ─────────────────────────────────────
 
-function AnalysisLoading({ url }: { url?: string }) {
-  const steps = [
-    "Capturing visual structure…",
-    "Detecting design language…",
-    "Analyzing color palette…",
-    "Mapping motion systems…",
-    "Identifying tech stack…",
-    "Generating Design Bible…",
-  ];
-  const [currentStep, setCurrentStep] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentStep(s => (s + 1) % steps.length);
-    }, 2200);
-    return () => clearInterval(interval);
-  }, []);
-
+function AnalysisLoading({ url, reports }: { url?: string; reports: AgentReport[] }) {
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center px-6">
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center px-6 py-20 grain">
       <div
         className="fixed inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse at center, oklch(0.72 0.15 200 / 0.08) 0%, transparent 60%)" }}
+        style={{ background: "radial-gradient(ellipse 80% 50% at 50% 30%, oklch(0.78 0.12 78 / 0.08), transparent 70%)" }}
       />
       <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="text-center max-w-md"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="flex flex-col items-center text-center max-w-2xl"
       >
-        {/* Animated orb */}
-        <div className="relative w-24 h-24 mx-auto mb-8">
-          <div className="absolute inset-0 rounded-full bg-primary/20 animate-pulse-glow" />
-          <div className="absolute inset-2 rounded-full bg-primary/30 animate-pulse" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <Eye className="w-8 h-8 text-primary animate-float" />
-          </div>
-        </div>
-
-        <h2 className="font-display text-2xl font-semibold mb-2">Analyzing</h2>
-        {url && (
-          <p className="text-muted-foreground text-sm mb-6 truncate max-w-xs mx-auto">{url}</p>
-        )}
-
-        <AnimatePresence mode="wait">
-          <motion.p
-            key={currentStep}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3 }}
-            className="text-primary text-sm font-medium"
-          >
-            {steps[currentStep]}
-          </motion.p>
-        </AnimatePresence>
-
-        <div className="flex justify-center gap-1 mt-6">
-          {steps.map((_, i) => (
-            <div
-              key={i}
-              className={`h-1 rounded-full transition-all duration-500 ${
-                i <= currentStep ? "bg-primary w-6" : "bg-border w-2"
-              }`}
-            />
-          ))}
-        </div>
-
-        <p className="text-xs text-muted-foreground mt-6">
-          This usually takes 15–30 seconds
+        <WebMindLogo variant="mark" size={72} className="animate-pulse-glow-gold rounded-full mb-6 animate-float" />
+        <h2 className="font-display text-3xl md:text-4xl mb-2">
+          <span className="gradient-text-metallic">The swarm</span>{" "}
+          <span className="font-serif-italic">is reading the site.</span>
+        </h2>
+        <p className="text-muted-foreground text-sm mb-10">
+          Six agents work in parallel · usually 20–45 seconds
         </p>
+        <AgentSwarmFeed reports={reports} url={url} />
       </motion.div>
     </div>
   );
@@ -599,7 +553,7 @@ export default function AnalysisPage() {
   };
 
   if (isLoading && !analysis) {
-    return <AnalysisLoading />;
+    return <AnalysisLoading reports={[]} />;
   }
 
   if (error || !analysis) {
@@ -616,7 +570,8 @@ export default function AnalysisPage() {
   const status = analysis.status;
 
   if (status === "pending" || status === "processing") {
-    return <AnalysisLoading url={analysis.url} />;
+    const reports = safeJSON<AgentReport[]>((analysis as any).agentReports, []);
+    return <AnalysisLoading url={analysis.url} reports={reports} />;
   }
 
   if (status === "failed") {
@@ -666,36 +621,34 @@ export default function AnalysisPage() {
       />
 
       {/* Nav */}
-      <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 glass border-b border-border/50">
+      <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 glass border-b border-border/40">
         <button
           onClick={() => navigate("/")}
-          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors tracking-luxury"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span className="text-sm">Back</span>
+          Back
+        </button>
+        <button onClick={() => navigate("/")} className="hover:opacity-90">
+          <WebMindLogo variant="horizontal" size={28} />
         </button>
         <div className="flex items-center gap-2">
-          <Eye className="w-4 h-4 text-primary" />
-          <span className="font-display font-semibold text-sm">WebMind</span>
-        </div>
-        <div className="flex items-center gap-2">
           <Button
-            variant="outline"
+            variant="ghost"
             size="sm"
             onClick={() => navigate("/history")}
-            className="text-xs gap-1.5"
+            className="text-xs tracking-luxury text-muted-foreground hover:text-foreground"
           >
             History
           </Button>
-          <Button
-            size="sm"
+          <button
             onClick={handleShare}
             disabled={createShare.isPending}
-            className="gap-1.5 text-xs"
+            className="btn-luxury inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium"
           >
             {shareCopied ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
             {shareCopied ? "Copied!" : "Share"}
-          </Button>
+          </button>
         </div>
       </nav>
 
@@ -739,9 +692,38 @@ export default function AnalysisPage() {
           </div>
 
           {analysis.summary && (
-            <div className="mt-6 p-5 rounded-2xl border border-border/60 bg-card/50">
+            <div className="mt-6 p-5 rounded-2xl surface-luxe">
               <p className="text-sm text-foreground/80 leading-relaxed">{analysis.summary}</p>
             </div>
+          )}
+
+          {/* Bible Composer narrative + pitch */}
+          {(analysis as any).narrative && (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="mt-6 p-7 rounded-2xl glass-strong relative overflow-hidden"
+            >
+              <div className="absolute top-3 right-4 tracking-luxury text-gold/70">Bible Composer</div>
+              <div className="font-serif-italic text-base sm:text-lg text-foreground/90 leading-relaxed whitespace-pre-line">
+                {(analysis as any).narrative}
+              </div>
+              {(() => {
+                const pitch = safeJSON<string[]>((analysis as any).pitch, []);
+                if (!pitch.length) return null;
+                return (
+                  <div className="mt-6 pt-5 border-t border-gold/15">
+                    <div className="tracking-luxury text-muted-foreground/60 mb-3">Pitch</div>
+                    <div className="space-y-1.5">
+                      {pitch.map((line, i) => (
+                        <div key={i} className="font-display text-lg gradient-text-gold">{line}</div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+            </motion.div>
           )}
         </motion.div>
 

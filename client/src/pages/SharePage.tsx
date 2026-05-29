@@ -5,6 +5,7 @@ import { Eye, Globe, ExternalLink, ArrowRight, Layers, Sparkles } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { WebMindLogo } from "@/components/WebMindLogo";
 
 // Re-use the same section components from AnalysisPage via inline definitions
 // (keeping SharePage self-contained for public access)
@@ -80,12 +81,11 @@ export default function SharePage() {
       />
 
       {/* Nav */}
-      <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 glass border-b border-border/50">
-        <div className="flex items-center gap-2">
-          <Eye className="w-4 h-4 text-primary" />
-          <span className="font-display font-semibold text-sm">WebMind</span>
-          <span className="text-xs text-muted-foreground ml-1">· Shared Report</span>
-        </div>
+      <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 glass border-b border-border/40">
+        <button onClick={() => navigate("/")} className="flex items-center gap-3 hover:opacity-90">
+          <WebMindLogo variant="horizontal" size={28} />
+          <span className="hidden sm:inline tracking-luxury text-muted-foreground/70">Shared Report</span>
+        </button>
         <Button size="sm" onClick={() => navigate("/")} className="text-xs gap-1.5">
           <Sparkles className="w-3.5 h-3.5" />
           Try WebMind
