@@ -10,6 +10,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { WebMindLogo } from "@/components/WebMindLogo";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 const EXAMPLE_URLS = [
   { domain: "apple.com", label: "Apple" },
@@ -85,6 +87,7 @@ export default function Home() {
   const [url, setUrl] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [, navigate] = useLocation();
+  const { t } = useLanguage();
 
   const createAnalysis = trpc.analysis.create.useMutation({
     onSuccess: (data) => navigate(`/analysis/${data.id}`),
@@ -118,14 +121,16 @@ export default function Home() {
         >
           <WebMindLogo variant="horizontal" size={32} animated />
         </button>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
+          <LanguageSwitcher />
+          <div className="w-px h-5 bg-border/30" />
           <Button
             variant="ghost"
             size="sm"
             onClick={() => navigate("/agents")}
             className="text-muted-foreground hover:text-foreground tracking-luxury"
           >
-            Agents
+            {t("nav.agents")}
           </Button>
           <Button
             variant="ghost"
@@ -133,7 +138,7 @@ export default function Home() {
             onClick={() => navigate("/history")}
             className="text-muted-foreground hover:text-foreground tracking-luxury"
           >
-            History
+            {t("nav.history")}
           </Button>
         </div>
       </nav>
@@ -171,7 +176,7 @@ export default function Home() {
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-8"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse-glow-gold" />
-          <span className="tracking-luxury text-foreground/80">Visual Intelligence Engine</span>
+          <span className="tracking-luxury text-foreground/80">{t("home.tagline")}</span>
         </motion.div>
 
         <motion.h1
@@ -180,9 +185,9 @@ export default function Home() {
           transition={{ duration: 1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="font-display text-5xl md:text-7xl lg:text-8xl leading-[1.05] mb-8 max-w-5xl"
         >
-          <span className="gradient-text-metallic">Decode any website's</span>
+          <span className="gradient-text-metallic">{t("home.headline").split(".")[0]}.</span>
           <br />
-          <span className="font-serif-italic text-foreground/95">visual DNA.</span>
+          <span className="font-serif-italic text-foreground/95"></span>
         </motion.h1>
 
         <motion.p
@@ -191,8 +196,7 @@ export default function Home() {
           transition={{ duration: 0.9, delay: 0.4 }}
           className="text-muted-foreground text-base md:text-lg max-w-2xl mb-12 leading-relaxed"
         >
-          A swarm of six specialized AI agents reads any URL — design language, tech stack, motion system, UX patterns,
-          emotional tone — and composes a complete <span className="text-gold">Design Bible</span> in under a minute.
+          {t("home.description")}
         </motion.p>
 
         {/* ─── URL Input ─── */}
@@ -209,7 +213,7 @@ export default function Home() {
                 type="text"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                placeholder="https://apple.com"
+                placeholder={t("home.inputPlaceholder")}
                 className="flex-1 bg-transparent border-0 pl-14 pr-4 py-6 text-base focus-visible:ring-0 placeholder:text-muted-foreground/40 font-serif-italic"
                 disabled={isLoading}
               />
@@ -221,11 +225,11 @@ export default function Home() {
                 {isLoading ? (
                   <>
                     <span className="w-4 h-4 border-2 border-obsidian/30 border-t-obsidian rounded-full animate-spin" />
-                    Analyzing
+                    {t("loading.analyzing")}
                   </>
                 ) : (
                   <>
-                    Analyze
+                    {t("home.analyzeButton")}
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
@@ -234,7 +238,7 @@ export default function Home() {
           </form>
 
           <div className="flex items-center justify-center gap-3 mt-5 flex-wrap">
-            <span className="tracking-luxury text-muted-foreground/60">Inspirations:</span>
+            <span className="tracking-luxury text-muted-foreground/60">{t("home.inspirations")}</span>
             {EXAMPLE_URLS.map((ex) => (
               <button
                 key={ex.domain}

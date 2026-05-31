@@ -39,20 +39,33 @@
 - [x] Vitest: share token generation test
 
 ## v2 — Luxury Premium Redesign + Agents + GitHub
-- [ ] Upload official WebMind logo (gold + steel-blue) to webdev static assets
-- [ ] Apply luxury-premium color palette (gold #C9A35B, steel-blue #2C3E50, ivory background)
-- [ ] Replace landing hero, navbar, and favicon with the official logo
-- [ ] Refine typography pairing (Cormorant Garamond / Playfair Display + Inter)
-- [ ] Add subtle metallic gradient accents and glass surfaces
-- [ ] Implement multi-agent architecture in `server/agents/`
-  - [ ] Visual Auditor agent (palette, mood, emotional tone)
-  - [ ] Tech Detective agent (frameworks, libraries, infra)
-  - [ ] Motion Analyst agent (effects, easing, timeline)
-  - [ ] Pattern Recognizer agent (UX patterns, layout, navigation)
-  - [ ] Bible Composer agent (merges all into Design Bible JSON)
-  - [ ] Mode Generator agent (AI Mode + Dev Human Mode outputs)
-- [ ] Add agent live-status UI on analysis loading screen (each agent reports progress)
-- [ ] Update tests for multi-agent flow
-- [ ] Create GitHub repo `webmind` and push complete codebase
+- [x] Upload official WebMind logo (gold + steel-blue) to webdev static assets
+- [x] Apply luxury-premium color palette (gold #C9A35B, steel-blue #2C3E50, ivory background)
+- [x] Replace landing hero, navbar, and favicon with the official logo
+- [x] Refine typography pairing (Cormorant Garamond / Playfair Display + Inter)
+- [x] Add subtle metallic gradient accents and glass surfaces
+- [x] Implement multi-agent architecture in `server/agents/`
+  - [x] Visual Auditor agent (palette, mood, emotional tone)
+  - [x] Tech Detective agent (frameworks, libraries, infra)
+  - [x] Motion Analyst agent (effects, easing, timeline)
+  - [x] Pattern Recognizer agent (UX patterns, layout, navigation)
+  - [x] Bible Composer agent (merges all into Design Bible JSON)
+  - [x] Mode Generator agent (AI Mode + Dev Human Mode outputs)
+- [x] Add agent live-status UI on analysis loading screen (each agent reports progress)
+- [x] Update tests for multi-agent flow
+- [x] Create GitHub repo `webmind` and push complete codebase
 - [ ] Add comprehensive README.md with architecture diagram
 - [ ] Add LICENSE (MIT) and CONTRIBUTING.md
+
+
+## v3 — i18n (PT-BR + EN) & Error Fixes
+- [x] Create i18n context and translations file (UI strings)
+- [x] Add language selector to navbar (PT-BR / EN)
+- [x] Translate all page content (Home, History, Agents, Analysis, Share)
+- [x] Translate Design Bible section names and descriptions
+- [x] Translate AI Mode and Dev Human Mode outputs
+- [x] Update agents to generate analysis in selected language
+- [ ] Fix all Uncaught Errors and TypeScript issues
+- [x] Create comprehensive README.md with architecture diagram
+- [x] Add LICENSE (MIT) and CONTRIBUTING.md
+- [ ] Final checkpoint v3
