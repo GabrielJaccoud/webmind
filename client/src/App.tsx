@@ -31,19 +31,19 @@ function App() {
       <LanguageProvider>
         <ThemeProvider defaultTheme="dark">
           <TooltipProvider>
-          <Toaster
-            theme="dark"
-            toastOptions={{
-              style: {
-                background: "oklch(0.13 0.014 250)",
-                border: "1px solid oklch(0.78 0.12 78 / 0.3)",
-                color: "oklch(0.96 0.008 80)",
-              },
-            }}
-          />
-          <Router />
-        </TooltipProvider>
-      </ThemeProvider>
+            <Toaster
+              theme="dark"
+              toastOptions={{
+                style: {
+                  background: "oklch(0.13 0.014 250)",
+                  border: "1px solid oklch(0.78 0.12 78 / 0.3)",
+                  color: "oklch(0.96 0.008 80)",
+                },
+              }}
+            />
+            <Router />
+          </TooltipProvider>
+        </ThemeProvider>
       </LanguageProvider>
     </ErrorBoundary>
   );

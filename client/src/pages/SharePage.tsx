@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { WebMindLogo } from "@/components/WebMindLogo";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 // Re-use the same section components from AnalysisPage via inline definitions
 // (keeping SharePage self-contained for public access)
@@ -18,6 +20,7 @@ function safeJSON<T>(str: string | null | undefined, fallback: T): T {
 export default function SharePage() {
   const params = useParams<{ token: string }>();
   const [, navigate] = useLocation();
+  const { t } = useLanguage();
 
   const { data: analysis, isLoading, error } = trpc.analysis.getByToken.useQuery(
     { token: params.token || "" },
@@ -84,12 +87,15 @@ export default function SharePage() {
       <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 glass border-b border-border/40">
         <button onClick={() => navigate("/")} className="flex items-center gap-3 hover:opacity-90">
           <WebMindLogo variant="horizontal" size={28} />
-          <span className="hidden sm:inline tracking-luxury text-muted-foreground/70">Shared Report</span>
+          <span className="hidden sm:inline tracking-luxury text-muted-foreground/70">{t("share.title")}</span>
         </button>
-        <Button size="sm" onClick={() => navigate("/")} className="text-xs gap-1.5">
-          <Sparkles className="w-3.5 h-3.5" />
-          Try WebMind
-        </Button>
+        <div className="flex items-center gap-4">
+          <LanguageSwitcher />
+          <Button size="sm" onClick={() => navigate("/")} className="text-xs gap-1.5">
+            <Sparkles className="w-3.5 h-3.5" />
+            {t("share.tryWebMind")}
+          </Button>
+        </div>
       </nav>
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-10">
@@ -134,11 +140,11 @@ export default function SharePage() {
           <TabsList className="w-full mb-8 bg-card/50 border border-border/60 p-1 rounded-xl h-auto">
             <TabsTrigger value="bible" className="flex-1 rounded-lg text-sm py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-sm">
               <Layers className="w-4 h-4 mr-2" />
-              Design Bible
+              {t("analysis.designBible")}
             </TabsTrigger>
             <TabsTrigger value="ai" className="flex-1 rounded-lg text-sm py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-sm">
               <Sparkles className="w-4 h-4 mr-2" />
-              AI Mode
+              {t("analysis.aiMode")}
             </TabsTrigger>
           </TabsList>
 
@@ -149,7 +155,7 @@ export default function SharePage() {
                 <div className="p-6 rounded-2xl border border-border/60 bg-card/50">
                   <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-primary" />
-                    Colors
+                    {t("analysis.colors")}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {colors.map((color: any, i: number) => (
@@ -171,7 +177,7 @@ export default function SharePage() {
                 <div className="p-6 rounded-2xl border border-border/60 bg-card/50">
                   <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-primary" />
-                    Typography
+                    {t("analysis.typography")}
                   </h3>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="p-4 rounded-xl border border-border/40 bg-background/50">
@@ -195,7 +201,7 @@ export default function SharePage() {
                 <div className="p-6 rounded-2xl border border-border/60 bg-card/50">
                   <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-primary" />
-                    Motion System
+                    {t("analysis.motionSystem")}
                   </h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
                     {[
@@ -225,7 +231,7 @@ export default function SharePage() {
                 <div className="p-6 rounded-2xl border border-border/60 bg-card/50">
                   <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-primary" />
-                    UX Patterns
+                    {t("analysis.uxPatterns")}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {[
@@ -255,7 +261,7 @@ export default function SharePage() {
                 <div className="p-6 rounded-2xl border border-border/60 bg-card/50">
                   <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-primary" />
-                    Emotional Tone
+                    {t("analysis.emotionalTone")}
                   </h3>
                   <div className="p-4 rounded-xl border border-primary/20 bg-primary/5 mb-3">
                     <div className="text-xl font-display font-semibold text-primary">{emotionalTone.label}</div>
@@ -274,7 +280,7 @@ export default function SharePage() {
                 <div className="p-6 rounded-2xl border border-border/60 bg-card/50">
                   <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-primary" />
-                    Tech Stack
+                    {t("analysis.techStack")}
                   </h3>
                   {frameworks.length > 0 && (
                     <div className="mb-3">

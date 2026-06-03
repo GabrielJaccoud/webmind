@@ -13,6 +13,8 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { WebMindLogo } from "@/components/WebMindLogo";
 import { AgentSwarmFeed, type AgentReport } from "@/components/AgentSwarmFeed";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -101,10 +103,10 @@ function SectionHeader({ icon: Icon, title, badge }: { icon: any; title: string;
   );
 }
 
-function ColorsSection({ colors }: { colors: ColorEntry[] }) {
+function ColorsSection({ colors, t }: { colors: ColorEntry[]; t: (key: string) => string }) {
   return (
     <div className="p-6 rounded-2xl border border-border/60 bg-card/50">
-      <SectionHeader icon={Palette} title="Colors" badge="Palette & Emotional Mapping" />
+      <SectionHeader icon={Palette} title={t("analysis.colors")} badge={t("analysis.colorsBadge")} />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {colors.map((color, i) => (
           <motion.div
@@ -134,10 +136,10 @@ function ColorsSection({ colors }: { colors: ColorEntry[] }) {
   );
 }
 
-function TypographySection({ typography }: { typography: TypographySystem }) {
+function TypographySection({ typography, t }: { typography: TypographySystem; t: (key: string) => string }) {
   return (
     <div className="p-6 rounded-2xl border border-border/60 bg-card/50">
-      <SectionHeader icon={Type} title="Typography" badge="Type System & Personality" />
+      <SectionHeader icon={Type} title={t("analysis.typography")} badge={t("analysis.typographyBadge")} />
       <div className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="p-4 rounded-xl border border-border/40 bg-background/50">
@@ -191,7 +193,7 @@ function TypographySection({ typography }: { typography: TypographySystem }) {
   );
 }
 
-function MotionSection({ motion: motionSystem }: { motion: MotionSystem }) {
+function MotionSystemSection({ motionSystem, t }: { motionSystem: MotionSystem; t: (key: string) => string }) {
   const intensityColor: Record<string, string> = {
     subtle: "text-blue-400 bg-blue-400/10 border-blue-400/20",
     moderate: "text-amber-400 bg-amber-400/10 border-amber-400/20",
@@ -200,7 +202,7 @@ function MotionSection({ motion: motionSystem }: { motion: MotionSystem }) {
 
   return (
     <div className="p-6 rounded-2xl border border-border/60 bg-card/50">
-      <SectionHeader icon={Zap} title="Motion System" badge="Animation & Interaction Design" />
+      <SectionHeader icon={Zap} title={t("analysis.motionSystem")} badge={t("analysis.motionSystemBadge")} />
       <div className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
@@ -283,10 +285,10 @@ function MotionSection({ motion: motionSystem }: { motion: MotionSystem }) {
   );
 }
 
-function UXPatternsSection({ patterns }: { patterns: UXPatterns }) {
+function UXPatternsSection({ patterns, t }: { patterns: UXPatterns; t: (key: string) => string }) {
   return (
     <div className="p-6 rounded-2xl border border-border/60 bg-card/50">
-      <SectionHeader icon={Layout} title="UX Patterns" badge="Interaction & Navigation Design" />
+      <SectionHeader icon={Layout} title={t("analysis.uxPatterns")} badge={t("analysis.uxPatternsBadge")} />
       <div className="space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {[
@@ -320,10 +322,10 @@ function UXPatternsSection({ patterns }: { patterns: UXPatterns }) {
   );
 }
 
-function EmotionalToneSection({ tone }: { tone: EmotionalTone }) {
+function EmotionalToneSection({ tone, t }: { tone: EmotionalTone; t: (key: string) => string }) {
   return (
     <div className="p-6 rounded-2xl border border-border/60 bg-card/50">
-      <SectionHeader icon={Heart} title="Emotional Tone" badge="Psychological & Aesthetic Intent" />
+      <SectionHeader icon={Heart} title={t("analysis.emotionalTone")} badge={t("analysis.emotionalToneBadge")} />
       <div className="space-y-4">
         <div className="p-4 rounded-xl border border-primary/20 bg-primary/5">
           <div className="text-xs text-muted-foreground mb-1">Primary Tone</div>
@@ -348,8 +350,8 @@ function EmotionalToneSection({ tone }: { tone: EmotionalTone }) {
   );
 }
 
-function TechStackSection({ frameworks, libraries, infrastructure }: {
-  frameworks: string[]; libraries: string[]; infrastructure: string[];
+function TechStackSection({ frameworks, libraries, infrastructure, t }: {
+  frameworks: string[]; libraries: string[]; infrastructure: string[]; t: (key: string) => string;
 }) {
   const groups = [
     { label: "Frameworks", items: frameworks, color: "text-blue-400 bg-blue-400/10 border-blue-400/20" },
@@ -358,7 +360,7 @@ function TechStackSection({ frameworks, libraries, infrastructure }: {
   ];
   return (
     <div className="p-6 rounded-2xl border border-border/60 bg-card/50">
-      <SectionHeader icon={Layers} title="Tech Stack" badge="Detected Technologies" />
+      <SectionHeader icon={Layers} title={t("analysis.techStack")} badge={t("analysis.techStackBadge")} />
       <div className="space-y-4">
         {groups.map((group) => group.items?.length > 0 && (
           <div key={group.label}>
@@ -514,6 +516,7 @@ export default function AnalysisPage() {
   const [, navigate] = useLocation();
   const [shareToken, setShareToken] = useState<string | null>(null);
   const [shareCopied, setShareCopied] = useState(false);
+  const { t } = useLanguage();
 
   const id = parseInt(params.id || "0");
 
@@ -627,19 +630,21 @@ export default function AnalysisPage() {
           className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors tracking-luxury"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back
+          {t("nav.back")}
         </button>
         <button onClick={() => navigate("/")} className="hover:opacity-90">
           <WebMindLogo variant="horizontal" size={28} />
         </button>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
+          <LanguageSwitcher />
+          <div className="w-px h-5 bg-border/30" />
           <Button
             variant="ghost"
             size="sm"
             onClick={() => navigate("/history")}
             className="text-xs tracking-luxury text-muted-foreground hover:text-foreground"
           >
-            History
+            {t("nav.history")}
           </Button>
           <button
             onClick={handleShare}
@@ -647,7 +652,7 @@ export default function AnalysisPage() {
             className="btn-luxury inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium"
           >
             {shareCopied ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
-            {shareCopied ? "Copied!" : "Share"}
+            {shareCopied ? t("actions.copied") : t("actions.share")}
           </button>
         </div>
       </nav>
@@ -752,13 +757,13 @@ export default function AnalysisPage() {
               transition={{ duration: 0.4 }}
               className="space-y-6"
             >
-              {colors.length > 0 && <ColorsSection colors={colors} />}
-              {typography.primaryFont && <TypographySection typography={typography} />}
-              {motionSystem.overallRhythm && <MotionSection motion={motionSystem} />}
-              {uxPatterns.navigationStyle && <UXPatternsSection patterns={uxPatterns} />}
-              {emotionalTone.label && <EmotionalToneSection tone={emotionalTone} />}
+              {colors.length > 0 && <ColorsSection colors={colors} t={t} />}
+              {typography.primaryFont && <TypographySection typography={typography} t={t} />}
+              {motionSystem.overallRhythm && <MotionSystemSection motionSystem={motionSystem} t={t} />}
+              {uxPatterns.navigationStyle && <UXPatternsSection patterns={uxPatterns} t={t} />}
+              {emotionalTone.label && <EmotionalToneSection tone={emotionalTone} t={t} />}
               {(frameworks.length > 0 || libraries.length > 0) && (
-                <TechStackSection frameworks={frameworks} libraries={libraries} infrastructure={infrastructure} />
+                <TechStackSection frameworks={frameworks} libraries={libraries} infrastructure={infrastructure} t={t} />
               )}
             </motion.div>
           </TabsContent>
